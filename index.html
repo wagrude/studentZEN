@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentZen – Complete Productivity Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       PROFESSIONAL STUDENTZEN STYLES
+       ========================================== */
+    
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #0f1419;
+      --glass-bg: rgba(15, 20, 35, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --secondary: #10b981;
+      --accent: #f59e0b;
+      --purple: #8b5cf6;
+      
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+      
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 50%, #0a0e1a 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Animated Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 60s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+    
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--glass-border);
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--glass-shadow);
+    }
+    
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-full);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding: 8px;
+    }
+    
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .logo-icon::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .logo-name {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .logo-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    
+    nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .nav-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 16px 8px 8px;
+    }
+    
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: var(--primary);
+      transform: scaleY(0);
+      transition: transform var(--transition-fast);
+    }
+    
+    .nav-link:hover {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--text-primary);
+      transform: translateX(4px);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+    
+    .nav-link.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.1));
+      color: var(--primary-light);
+      border-color: rgba(59, 130, 246, 0.3);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    }
+    
+    .nav-link.active::before {
+      transform: scaleY(1);
+    }
+    
+    .nav-link .icon {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--glass-border);
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 16px;
+    }
+    
+    .user-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .user-status {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+    
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    
+    /* Glass Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+      transition: all var(--transition-base);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    
+    .gradient-blue {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+    }
+    
+    .gradient-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    }
+    
+    .gradient-purple {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      box-shadow: 0 8px 16px rgba(139, 92, 246, 0.3);
+    }
+    
+    .gradient-orange {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3);
+    }
+    
+    .stat-content {
+      flex: 1;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+      line-height: 1;
+    }
+    
+    .stat-change {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    
+    .content-left,
+    .content-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    /* Buttons */
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      font-family: inherit;
+    }
+    
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+    }
+    
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: inherit;
+    }
+    
+    .button-secondary:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+    
+    /* Forms */
+    .input-modern {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+    
+    .input-modern:focus {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .select-modern {
+      padding: 10px 32px 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+    
+    /* Page Sections */
+    .section {
+      display: none;
+    }
+    
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Subject Cards */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .subject-card {
+      padding: 20px;
+    }
+    
+    .subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    
+    .subject-info h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .subject-category {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .subject-time {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-light);
+      font-family: 'SF Mono', monospace;
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .subject-controls {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .btn-timer {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .btn-timer:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--primary);
+    }
+    
+    .btn-timer.start {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      border: none;
+      color: white;
+    }
+    
+    /* Task List */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+    }
+    
+    .task-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--glass-border);
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+    
+    .task-checkbox.checked {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      border-color: var(--primary);
+    }
+    
+    .task-text {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    
+    .task-text.completed {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+    
+    .task-delete {
+      padding: 4px 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 18px;
+      transition: color var(--transition-fast);
+    }
+    
+    .task-delete:hover {
+      color: var(--error);
+    }
+    
+    /* Mood Selector */
+    .mood-selector {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .mood-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .mood-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    
+    .mood-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+      border-color: var(--primary);
+    }
+    
+    .mood-emoji {
+      font-size: 32px;
+    }
+    
+    .mood-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    
+    /* Habits List */
+    .habits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+    }
+    
+    .habit-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .habit-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--glass-border);
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+    
+    .habit-checkbox.checked {
+      background: linear-gradient(135deg, var(--secondary), #059669);
+      border-color: var(--secondary);
+    }
+    
+    .habit-checkbox.checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    
+    .habit-info {
+      flex: 1;
+    }
+    
+    .habit-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .habit-streak {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    /* Expenses List */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    
+    .expense-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+    }
+    
+    .expense-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    
+    .expense-details {
+      flex: 1;
+    }
+    
+    .expense-category {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .expense-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .expense-amount {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .expense-delete {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition-fast);
+    }
+    
+    .expense-delete:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+    }
+    
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    
+    .empty-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .empty-subtext {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    /* Progress Bar */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--purple));
+      border-radius: var(--radius-full);
+      transition: width 0.5s ease;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .modal-close:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    
+    .modal-body {
+      margin-bottom: 24px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .modal-footer {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        z-index: 100;
+        transition: left 0.3s;
+      }
+      
+      .sidebar.active {
+        left: 0;
+      }
+      
+      .main {
+        padding: 20px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">SZ</div>
+        <div class="logo-text">
+          <span class="logo-name">StudentZen</span>
+          <span class="logo-tag">Your productivity hub</span>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section-title">Main</div>
+        <a class="nav-link active" onclick="showSection('dashboard')">
+          <span class="icon">🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" onclick="showSection('planner')">
+          <span class="icon">📚</span>
+          <span>Study Planner</span>
+        </a>
+        <a class="nav-link" onclick="showSection('wellness')">
+          <span class="icon">🧠</span>
+          <span>Wellness</span>
+        </a>
+        <a class="nav-link" onclick="showSection('finance')">
+          <span class="icon">💰</span>
+          <span>Finance</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarUserName">Student</div>
+            <div class="user-status">🔥 <span id="sidebarStreak">0</span> day streak</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- DASHBOARD SECTION -->
+      <section class="section active" id="dashboard">
+        <div class="top-bar">
+          <div>
+            <div class="page-title" id="welcomeText">Welcome 👋</div>
+            <div class="page-subtitle" id="welcomeSub">
+              Enter your name to start your day with focus
+            </div>
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="glass-card" id="nameCard" style="margin-bottom: 32px;">
+          <h3 style="margin-bottom: 16px;">What's your name?</h3>
+          <div style="display: flex; gap: 12px;">
+            <input
+              id="nameInput"
+              class="input-modern"
+              type="text"
+              placeholder="Enter your name"
+              style="flex: 1;"
+            />
+            <button class="button-primary" onclick="saveName()">
+              <span>Continue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-blue">⏱️</div>
+            <div class="stat-content">
+              <div class="stat-label">Study Time Today</div>
+              <div class="stat-value" id="dashStudyTime">0h</div>
+              <div class="stat-change">Keep going!</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-green">✅</div>
+            <div class="stat-content">
+              <div class="stat-label">Tasks Completed</div>
+              <div class="stat-value" id="dashTasksCompleted">0/0</div>
+              <div class="stat-change">0% done</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-purple">😊</div>
+            <div class="stat-content">
+              <div class="stat-label">Today's Mood</div>
+              <div class="stat-value" id="dashMood">🙂</div>
+              <div class="stat-change">How are you?</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-orange">💰</div>
+            <div class="stat-content">
+              <div class="stat-label">Today's Expenses</div>
+              <div class="stat-value" id="dashExpense">₹0</div>
+              <div class="stat-change">Track spending</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 20px;">Today's Tasks</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+            <input
+              id="taskInput"
+              class="input-modern"
+              type="text"
+              placeholder="Add a new task..."
+              style="flex: 1;"
+            />
+            <button class="button-primary" onclick="addTask()">
+              <span>Add</span>
+            </button>
+          </div>
+          <div class="task-list" id="taskList">
+            <div class="empty-state">
+              <div class="empty-icon">📝</div>
+              <div class="empty-text">No tasks yet</div>
+              <div class="empty-subtext">Add your first task to get started</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY PLANNER SECTION -->
+      <section class="section" id="planner">
+        <div class="top-bar">
+          <div>
+            <div class="page-title">Study Planner</div>
+            <div class="page-subtitle">Track your subjects and study time</div>
+          </div>
+          <button class="button-primary" onclick="showModal('addSubjectModal')">
+            <span>+ Add Subject</span>
+          </button>
+        </div>
+
+        <!-- Study Stats -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-blue">📚</div>
+            <div class="stat-content">
+              <div class="stat-label">Total Study Time</div>
+              <div class="stat-value" id="totalStudyTime">0h 0m</div>
+              <div class="stat-change"><span id="subjectCount">0 subjects</span></div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-green">✓</div>
+            <div class="stat-content">
+              <div class="stat-label">Sessions Today</div>
+              <div class="stat-value" id="sessionsToday">0</div>
+              <div class="stat-change">Keep it up!</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-purple">🎯</div>
+            <div class="stat-content">
+              <div class="stat-label">Weekly Goal</div>
+              <div class="stat-value" id="weeklyProgress">0%</div>
+              <div class="stat-change">On track</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-orange">⭐</div>
+            <div class="stat-content">
+              <div class="stat-label">Top Subject</div>
+              <div class="stat-value" id="topSubject">-</div>
+              <div class="stat-change">Most studied</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subjects Grid -->
+        <div class="subjects-grid" id="subjectsList">
+          <div class="empty-state">
+            <div class="empty-icon">📚</div>
+            <div class="empty-text">No subjects yet</div>
+            <div class="empty-subtext">Add your first subject to start tracking</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WELLNESS SECTION -->
+      <section class="section" id="wellness">
+        <div class="top-bar">
+          <div>
+            <div class="page-title">Wellness Dashboard</div>
+            <div class="page-subtitle">Track your mental health and habits</div>
+          </div>
+        </div>
+
+        <!-- Wellness Stats -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-green">🔥</div>
+            <div class="stat-content">
+              <div class="stat-label">Habit Streak</div>
+              <div class="stat-value" id="habitStreak">0 days</div>
+              <div class="stat-change">Keep going!</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-blue">😊</div>
+            <div class="stat-content">
+              <div class="stat-label">Today's Mood</div>
+              <div class="stat-value" id="wellnessMood">🙂</div>
+              <div class="stat-change">Not logged yet</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-purple">✓</div>
+            <div class="stat-content">
+              <div class="stat-label">Habits Complete</div>
+              <div class="stat-value" id="habitsComplete">0/3</div>
+              <div class="stat-change">0% today</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-orange">💪</div>
+            <div class="stat-content">
+              <div class="stat-label">Wellness Score</div>
+              <div class="stat-value" id="wellnessScore">0%</div>
+              <div class="stat-change">Start tracking</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mood Tracker -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 20px;">How are you feeling today?</h3>
+          <div class="mood-selector">
+            <button class="mood-btn" onclick="selectMood('😊', 'Amazing')">
+              <span class="mood-emoji">😊</span>
+              <span class="mood-label">Amazing</span>
+            </button>
+            <button class="mood-btn" onclick="selectMood('🙂', 'Good')">
+              <span class="mood-emoji">🙂</span>
+              <span class="mood-label">Good</span>
+            </button>
+            <button class="mood-btn" onclick="selectMood('😐', 'Okay')">
+              <span class="mood-emoji">😐</span>
+              <span class="mood-label">Okay</span>
+            </button>
+            <button class="mood-btn" onclick="selectMood('😔', 'Low')">
+              <span class="mood-emoji">😔</span>
+              <span class="mood-label">Low</span>
+            </button>
+            <button class="mood-btn" onclick="selectMood('😰', 'Stressed')">
+              <span class="mood-emoji">😰</span>
+              <span class="mood-label">Stressed</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Habits -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 20px;">Daily Habits</h3>
+          <div class="habits-list" id="habitsList">
+            <!-- Habits will be rendered here -->
+          </div>
+          <button class="button-primary" onclick="saveHabits()" style="width: 100%; margin-top: 16px;">
+            <span>✓ Complete Today's Check-in</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FINANCE SECTION -->
+      <section class="section" id="finance">
+        <div class="top-bar">
+          <div>
+            <div class="page-title">Finance Tracker</div>
+            <div class="page-subtitle">Manage your expenses and budget</div>
+          </div>
+          <button class="button-primary" onclick="showModal('addExpenseModal')">
+            <span>+ Add Expense</span>
+          </button>
+        </div>
+
+        <!-- Finance Stats -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-blue">💳</div>
+            <div class="stat-content">
+              <div class="stat-label">Total Spent</div>
+              <div class="stat-value" id="totalSpent">₹0</div>
+              <div class="stat-change">This month</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-green">💰</div>
+            <div class="stat-content">
+              <div class="stat-label">Budget Left</div>
+              <div class="stat-value" id="budgetLeft">₹5000</div>
+              <div class="stat-change">0% used</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-purple">📊</div>
+            <div class="stat-content">
+              <div class="stat-label">Avg Per Day</div>
+              <div class="stat-value" id="avgPerDay">₹0</div>
+              <div class="stat-change">Last 7 days</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon gradient-orange">🏆</div>
+            <div class="stat-content">
+              <div class="stat-label">Top Category</div>
+              <div class="stat-value" id="topCategory">-</div>
+              <div class="stat-change">Most spent</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Overview -->
+        <div class="glass-card" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">Monthly Budget</h3>
+          <div style="font-size: 32px; font-weight: 700; color: var(--primary-light); margin-bottom: 12px;">
+            ₹<span id="budgetSpent">0</span> / ₹<span id="budgetTotal">5000</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="budgetProgress" style="width: 0%"></div>
+          </div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">
+            You have ₹<span id="budgetRemaining">5000</span> remaining
+          </div>
+        </div>
+
+        <!-- Expenses List -->
+        <div class="glass-card">
+          <h3 style="margin-bottom: 20px;">Recent Expenses</h3>
+          <div class="expense-list" id="expenseList">
+            <div class="empty-state">
+              <div class="empty-icon">💸</div>
+              <div class="empty-text">No expenses yet</div>
+              <div class="empty-subtext">Add your first expense to start tracking</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Subject Modal -->
+  <div class="modal" id="addSubjectModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>Add New Subject</h3>
+        <button class="modal-close" onclick="closeModal('addSubjectModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Subject Name</label>
+          <input
+            class="input-modern"
+            type="text"
+            id="subjectName"
+            placeholder="e.g., Data Structures & Algorithms"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="select-modern" id="subjectCategory">
+            <option value="Programming">Programming</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Language">Language</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Weekly Goal (hours)</label>
+          <input
+            class="input-modern"
+            type="number"
+            step="0.5"
+            id="subjectGoal"
+            placeholder="e.g., 5"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="button-secondary" onclick="closeModal('addSubjectModal')">Cancel</button>
+        <button class="button-primary" onclick="addSubject()">Add Subject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Expense Modal -->
+  <div class="modal" id="addExpenseModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>Add New Expense</h3>
+        <button class="modal-close" onclick="closeModal('addExpenseModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Amount (₹)</label>
+          <input
+            class="input-modern"
+            type="number"
+            id="expenseAmount"
+            placeholder="e.g., 250"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="select-modern" id="expenseCategory">
+            <option value="Food">🍔 Food & Dining</option>
+            <option value="Transport">🚗 Transportation</option>
+            <option value="Books">📚 Books & Supplies</option>
+            <option value="Entertainment">🎬 Entertainment</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Other">💳 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (optional)</label>
+          <input
+            class="input-modern"
+            type="text"
+            id="expenseDescription"
+            placeholder="e.g., Lunch at cafeteria"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="button-secondary" onclick="closeModal('addExpenseModal')">Cancel</button>
+        <button class="button-primary" onclick="addExpense()">Add Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // STUDENTZEN - COMPLETE JAVASCRIPT
+    // ==========================================
+
+    /* ===== UTILITY FUNCTIONS ===== */
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function todayString() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    const Storage = {
+      get(key, defaultValue = null) {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : defaultValue;
+      },
+      set(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+    };
+
+    /* ===== NAVIGATION ===== */
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      // Show selected section
+      $(sectionId).classList.add('active');
+      
+      // Update nav links
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      event.target.closest('.nav-link').classList.add('active');
+      
+      // Load data for section
+      if (sectionId === 'planner') loadPlannerData();
+      if (sectionId === 'wellness') loadWellnessData();
+      if (sectionId === 'finance') loadFinanceData();
+    }
+
+    /* ===== USER NAME ===== */
+    function saveName() {
+      const name = $('nameInput').value.trim();
+      if (!name) {
+        alert('Please enter your name');
+        return;
+      }
+      Storage.set('sz_name', name);
+      initName();
+    }
+
+    function initName() {
+      const name = Storage.get('sz_name');
+      if (name) {
+        $('welcomeText').textContent = `Welcome back, ${name}! 👋`;
+        $('welcomeSub').textContent = "Let's make today productive and balanced";
+        $('sidebarUserName').textContent = name;
+        $('userAvatar').textContent = name[0].toUpperCase();
+        $('nameCard').style.display = 'none';
+      }
+    }
+
+    /* ===== MODAL SYSTEM ===== */
+    function showModal(modalId) {
+      $(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      $(modalId).classList.remove('active');
+    }
+
+    /* ===== TASKS ===== */
+    function addTask() {
+      const input = $('taskInput');
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const tasks = Storage.get('sz_tasks', []);
+      tasks.push({
+        id: Date.now(),
+        text,
+        completed: false,
+        date: todayString()
+      });
+      Storage.set('sz_tasks', tasks);
+      input.value = '';
+      renderTasks();
+      updateDashboard();
+    }
+
+    function toggleTask(id) {
+      const tasks = Storage.get('sz_tasks', []);
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        task.completed = !task.completed;
+        Storage.set('sz_tasks', tasks);
+        renderTasks();
+        updateDashboard();
+      }
+    }
+
+    function deleteTask(id) {
+      const tasks = Storage.get('sz_tasks', []);
+      const filtered = tasks.filter(t => t.id !== id);
+      Storage.set('sz_tasks', filtered);
+      renderTasks();
+      updateDashboard();
+    }
+
+    function renderTasks() {
+      const tasks = Storage.get('sz_tasks', []);
+      const today = todayString();
+      const todayTasks = tasks.filter(t => t.date === today);
+      
+      const listEl = $('taskList');
+      if (todayTasks.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <div class="empty-text">No tasks yet</div>
+            <div class="empty-subtext">Add your first task to get started</div>
+          </div>
+        `;
+        return;
+      }
+      
+      listEl.innerHTML = todayTasks.map(task => `
+        <div class="task-item">
+          <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="toggleTask(${task.id})"></div>
+          <div class="task-text ${task.completed ? 'completed' : ''}">${task.text}</div>
+          <button class="task-delete" onclick="deleteTask(${task.id})">×</button>
+        </div>
+      `).join('');
+    }
+
+    /* ===== STUDY PLANNER ===== */
+    let activeTimer = null;
+    let timerSeconds = 0;
+
+    function addSubject() {
+      const name = $('subjectName').value.trim();
+      const category = $('subjectCategory').value;
+      const goal = parseFloat($('subjectGoal').value) || 0;
+      
+      if (!name) {
+        alert('Please enter subject name');
+        return;
+      }
+      
+      const subjects = Storage.get('sz_subjects', []);
+      subjects.push({
+        id: Date.now(),
+        name,
+        category,
+        goal,
+        totalSeconds: 0,
+        sessions: []
+      });
+      Storage.set('sz_subjects', subjects);
+      
+      $('subjectName').value = '';
+      $('subjectGoal').value = '';
+      closeModal('addSubjectModal');
+      loadPlannerData();
+    }
+
+    function startTimer(subjectId) {
+      if (activeTimer) {
+        alert('Please stop the current timer first');
+        return;
+      }
+      
+      timerSeconds = 0;
+      activeTimer = setInterval(() => {
+        timerSeconds++;
+        updateTimerDisplay(subjectId);
+      }, 1000);
+    }
+
+    function stopTimer(subjectId) {
+      if (!activeTimer) return;
+      
+      clearInterval(activeTimer);
+      activeTimer = null;
+      
+      const subjects = Storage.get('sz_subjects', []);
+      const subject = subjects.find(s => s.id === subjectId);
+      if (subject) {
+        subject.totalSeconds += timerSeconds;
+        subject.sessions.push({
+          date: todayString(),
+          seconds: timerSeconds
+        });
+        Storage.set('sz_subjects', subjects);
+      }
+      
+      timerSeconds = 0;
+      loadPlannerData();
+    }
+
+    function resetTimer(subjectId) {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        activeTimer = null;
+      }
+      timerSeconds = 0;
+      updateTimerDisplay(subjectId);
+    }
+
+    function updateTimerDisplay(subjectId) {
+      const h = Math.floor(timerSeconds / 3600);
+      const m = Math.floor((timerSeconds % 3600) / 60);
+      const s = timerSeconds % 60;
+      const display = [h, m, s].map(x => String(x).padStart(2, '0')).join(':');
+      const el = $(`timer-${subjectId}`);
+      if (el) el.textContent = display;
+    }
+
+    function deleteSubject(id) {
+      if (!confirm('Delete this subject?')) return;
+      const subjects = Storage.get('sz_subjects', []);
+      const filtered = subjects.filter(s => s.id !== id);
+      Storage.set('sz_subjects', filtered);
+      loadPlannerData();
+    }
+
+    function loadPlannerData() {
+      const subjects = Storage.get('sz_subjects', []);
+      
+      // Update stats
+      $('subjectCount').textContent = `${subjects.length} subjects`;
+      
+      const totalSeconds = subjects.reduce((sum, s) => sum + s.totalSeconds, 0);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      $('totalStudyTime').textContent = `${hours}h ${minutes}m`;
+      
+      const today = todayString();
+      const todaySessions = subjects.reduce((sum, s) => {
+        return sum + s.sessions.filter(sess => sess.date === today).length;
+      }, 0);
+      $('sessionsToday').textContent = todaySessions;
+      
+      if (subjects.length > 0) {
+        const topSubj = subjects.reduce((max, s) => s.totalSeconds > max.totalSeconds ? s : max);
+        $('topSubject').textContent = topSubj.name.substring(0, 15);
+      }
+      
+      // Render subjects
+      const listEl = $('subjectsList');
+      if (subjects.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📚</div>
+            <div class="empty-text">No subjects yet</div>
+            <div class="empty-subtext">Add your first subject to start tracking</div>
+          </div>
+        `;
+        return;
+      }
+      
+      listEl.innerHTML = subjects.map(subject => {
+        const hours = Math.floor(subject.totalSeconds / 3600);
+        const minutes = Math.floor((subject.totalSeconds % 3600) / 60);
+        
+        return `
+          <div class="subject-card glass-card">
+            <div class="subject-header">
+              <div class="subject-info">
+                <h3>${subject.name}</h3>
+                <div class="subject-category">${subject.category}</div>
+              </div>
+            </div>
+            <div class="subject-time" id="timer-${subject.id}">${hours}:${String(minutes).padStart(2, '0')}:00</div>
+            <div class="subject-controls">
+              <button class="btn-timer start" onclick="startTimer(${subject.id})">▶ Start</button>
+              <button class="btn-timer" onclick="stopTimer(${subject.id})">⏸ Stop</button>
+              <button class="btn-timer" onclick="resetTimer(${subject.id})">↻</button>
+              <button class="btn-timer" onclick="deleteSubject(${subject.id})" style="color: var(--error);">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ===== WELLNESS ===== */
+    function selectMood(emoji, label) {
+      Storage.set('sz_mood', { emoji, label, date: todayString() });
+      
+      // Update active state
+      document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.closest('.mood-btn').classList.add('active');
+      
+      updateWellnessStats();
+      updateDashboard();
+    }
+
+    function saveHabits() {
+      const today = todayString();
+      const habits = Storage.get('sz_habits', []);
+      
+      const checkboxes = document.querySelectorAll('.habit-checkbox');
+      const completed = Array.from(checkboxes).filter(cb => cb.classList.contains('checked')).length;
+      
+      habits.push({
+        date: today,
+        completed,
+        total: checkboxes.length
+      });
+      
+      Storage.set('sz_habits', habits);
+      
+      // Calculate streak
+      const sortedHabits = habits.sort((a, b) => new Date(b.date) - new Date(a.date));
+      let streak = 0;
+      for (let i = 0; i < sortedHabits.length; i++) {
+        if (sortedHabits[i].completed === sortedHabits[i].total) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      
+      Storage.set('sz_habit_streak', streak);
+      updateWellnessStats();
+      updateDashboard();
+      
+      alert('Habits saved! Great job! 🎉');
+    }
+
+    function loadWellnessData() {
+      // Render default habits
+      const habitsList = $('habitsList');
+      const defaultHabits = [
+        { id: 1, name: '💤 Get 7-8 hours of sleep', checked: false },
+        { id: 2, name: '💧 Drink enough water', checked: false },
+        { id: 3, name: '🚶 Move your body (walk/exercise)', checked: false }
+      ];
+      
+      habitsList.innerHTML = defaultHabits.map(habit => `
+        <div class="habit-item">
+          <div class="habit-checkbox" onclick="toggleHabit(this)"></div>
+          <div class="habit-info">
+            <div class="habit-name">${habit.name}</div>
+          </div>
+        </div>
+      `).join('');
+      
+      updateWellnessStats();
+    }
+
+    function toggleHabit(checkbox) {
+      checkbox.classList.toggle('checked');
+      updateWellnessStats();
+    }
+
+    function updateWellnessStats() {
+      const mood = Storage.get('sz_mood');
+      if (mood && mood.date === todayString()) {
+        $('wellnessMood').textContent = mood.emoji;
+      }
+      
+      const streak = Storage.get('sz_habit_streak', 0);
+      $('habitStreak').textContent = `${streak} days`;
+      $('sidebarStreak').textContent = streak;
+      
+      const checkboxes = document.querySelectorAll('.habit-checkbox');
+      const completed = Array.from(checkboxes).filter(cb => cb.classList.contains('checked')).length;
+      $('habitsComplete').textContent = `${completed}/${checkboxes.length}`;
+      
+      const score = Math.round((completed / checkboxes.length) * 100);
+      $('wellnessScore').textContent = `${score}%`;
+    }
+
+    /* ===== FINANCE ===== */
+    function addExpense() {
+      const amount = parseFloat($('expenseAmount').value);
+      const category = $('expenseCategory').value;
+      const description = $('expenseDescription').value.trim();
+      
+      if (!amount || amount <= 0) {
+        alert('Please enter valid amount');
+        return;
+      }
+      
+      const expenses = Storage.get('sz_expenses', []);
+      expenses.push({
+        id: Date.now(),
+        amount,
+        category,
+        description,
+        date: todayString()
+      });
+      Storage.set('sz_expenses', expenses);
+      
+      $('expenseAmount').value = '';
+      $('expenseDescription').value = '';
+      closeModal('addExpenseModal');
+      loadFinanceData();
+      updateDashboard();
+    }
+
+    function deleteExpense(id) {
+      if (!confirm('Delete this expense?')) return;
+      const expenses = Storage.get('sz_expenses', []);
+      const filtered = expenses.filter(e => e.id !== id);
+      Storage.set('sz_expenses', filtered);
+      loadFinanceData();
+      updateDashboard();
+    }
+
+    function loadFinanceData() {
+      const expenses = Storage.get('sz_expenses', []);
+      const budget = Storage.get('sz_budget', 5000);
+      
+      // Calculate totals
+      const totalSpent = expenses.reduce((sum, e) => sum + e.amount, 0);
+      const budgetLeft = budget - totalSpent;
+      const budgetPercent = Math.round((totalSpent / budget) * 100);
+      
+      // Update stats
+      $('totalSpent').textContent = `₹${totalSpent}`;
+      $('budgetLeft').textContent = `₹${budgetLeft}`;
+      $('budgetSpent').textContent = totalSpent;
+      $('budgetTotal').textContent = budget;
+      $('budgetRemaining').textContent = budgetLeft;
+      $('budgetProgress').style.width = `${budgetPercent}%`;
+      
+      // Top category
+      const categoryTotals = {};
+      expenses.forEach(e => {
+        categoryTotals[e.category] = (categoryTotals[e.category] || 0) + e.amount;
+      });
+      const topCat = Object.keys(categoryTotals).reduce((a, b) => 
+        categoryTotals[a] > categoryTotals[b] ? a : b, '');
+      $('topCategory').textContent = topCat || '-';
+      
+      // Avg per day
+      const today = new Date();
+      const thisMonth = expenses.filter(e => {
+        const expDate = new Date(e.date);
+        return expDate.getMonth() === today.getMonth();
+      });
+      const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+      const avgDaily = Math.round(totalSpent / daysInMonth);
+      $('avgPerDay').textContent = `₹${avgDaily}`;
+      
+      // Render expenses list
+      const listEl = $('expenseList');
+      if (expenses.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">💸</div>
+            <div class="empty-text">No expenses yet</div>
+            <div class="empty-subtext">Add your first expense to start tracking</div>
+          </div>
+        `;
+        return;
+      }
+      
+      const categoryIcons = {
+        'Food': '🍔',
+        'Transport': '🚗',
+        'Books': '📚',
+        'Entertainment': '🎬',
+        'Shopping': '🛍️',
+        'Other': '💳'
+      };
+      
+      listEl.innerHTML = expenses.reverse().slice(0, 10).map(expense => `
+        <div class="expense-item">
+          <div class="expense-icon">${categoryIcons[expense.category] || '💳'}</div>
+          <div class="expense-details">
+            <div class="expense-category">${expense.category}${expense.description ? ` • ${expense.description}` : ''}</div>
+            <div class="expense-date">${expense.date}</div>
+          </div>
+          <div class="expense-amount">₹${expense.amount}</div>
+          <button class="expense-delete" onclick="deleteExpense(${expense.id})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    /* ===== DASHBOARD UPDATES ===== */
+    function updateDashboard() {
+      // Update study time
+      const subjects = Storage.get('sz_subjects', []);
+      const totalSeconds = subjects.reduce((sum, s) => sum + s.totalSeconds, 0);
+      const hours = Math.floor(totalSeconds / 3600);
+      $('dashStudyTime').textContent = `${hours}h`;
+      
+      // Update tasks
+      const tasks = Storage.get('sz_tasks', []);
+      const today = todayString();
+      const todayTasks = tasks.filter(t => t.date === today);
+      const completedTasks = todayTasks.filter(t => t.completed).length;
+      $('dashTasksCompleted').textContent = `${completedTasks}/${todayTasks.length}`;
+      
+      // Update mood
+      const mood = Storage.get('sz_mood');
+      if (mood && mood.date === today) {
+        $('dashMood').textContent = mood.emoji;
+      }
+      
+      // Update expenses
+      const expenses = Storage.get('sz_expenses', []);
+      const todayExpenses = expenses.filter(e => e.date === today);
+      const todayTotal = todayExpenses.reduce((sum, e) => sum + e.amount, 0);
+      $('dashExpense').textContent = `₹${todayTotal}`;
+    }
+
+    /* ===== INITIALIZATION ===== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initName();
+      renderTasks();
+      updateDashboard();
+    });
+
+    // Close modals on outside click
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal')) {
+        e.target.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
